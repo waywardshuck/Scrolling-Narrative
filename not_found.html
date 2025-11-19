@@ -1,0 +1,162 @@
+<html>
+
+<head>
+  <title>?</title>
+  <style>
+    html {
+      position: relative;
+      height: 100%;
+    }
+
+    body {
+      font-family: ms gothic;
+      text-shadow: 0 0 2px;
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      cursor: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      align-content: center;
+    }
+
+    .container {
+      max-width: 628px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      height: 50%;
+    }
+    
+    /* BROKEN IMG CONTAINER */
+    .container img {
+      height: 200px;
+      width: 350px;
+      box-shadow: 0 0 4px black;
+    }
+
+    /* RETURN LINK STYLE & ANIM */
+    a {
+      z-index: 9999;
+      color: black;
+      /* letter-spacing: 2px; */
+      text-decoration: none;
+    }
+
+    a:hover {
+      cursor: help;
+      color: brown;
+    }
+
+    #escape-link {
+      margin: 0 auto;
+      max-width: fit-content;
+      letter-spacing: 2px;
+      word-spacing: 2px;
+    }
+
+    #escape-link:hover {
+      animation: Float 1s cubic-bezier(0.46, 0.03, 0.52, 0.96) infinite;
+    }
+
+    
+@keyframes Float {
+    from {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+
+    to {
+        transform: translateY(0px);
+    }
+}
+    /* flashlight div styles */
+    .dark {
+      position: absolute;
+      inset: 0;
+      background-color: #000;
+    }
+
+    .light {
+      position: absolute;
+      background-color: whitesmoke;
+      width: 1600px;
+      height: 1600px;
+      border-radius: 100%;
+      top: -400px;
+      left: -400px;
+      box-shadow:
+        inset 0 0 0 20px rgb(0, 0, 0),
+        inset 0 0 10px 20px rgb(0, 0, 0),
+        inset 0 0 100px 20px rgb(0, 0, 0),
+        inset 0 0 540px 540px black;
+      outline: 2px solid black;
+      animation: shake-intense 1s;
+      animation-iteration-count: infinite;
+    }
+
+    
+@keyframes shake-intense {
+  0% { transform: translate(2px, 2px) rotate(0deg); }
+  10% { transform: translate(-2px, -3px) rotate(-1deg); }
+  20% { transform: translate(-4px, 1px) rotate(1deg); }
+  30% { transform: translate(4px, 3px) rotate(0deg); }
+  40% { transform: translate(2px, -2px) rotate(1deg); }
+  50% { transform: translate(-2px, 1px) rotate(-1deg); }
+  60% { transform: translate(-4px, 2px) rotate(0deg); }
+  70% { transform: translate(4px, 2px) rotate(-1deg); }
+  80% { transform: translate(-2px, -2px) rotate(1deg); }
+  90% { transform: translate(2px, 3px) rotate(0deg); }
+  100% { transform: translate(2px, -3px) rotate(-1deg); }
+}
+
+
+  </style>
+</head>
+
+<body>
+  <div class="dark"></div>
+  <div class="light"></div>
+
+   <!-- PAGE MUSIC - No button to disable autoplay here!-->
+  <audio loop="" autoplay="" id="player">
+  <source src="audio/Alias Conrad Coldwood - OFF OST - Endless Hallway.webm" type="audio/webm">
+  </audio>
+
+  <div class="container">
+    <img src="/..." title="there was an image here">
+    <h1>Page Not Found</h1>
+    <h2>The requested web page couldn't be found.</h2>
+    <div id="escape-link">
+        <a href="/home">
+           <h2>GO BACK?</h2>
+        </a>
+    </div>
+
+  </div>
+
+  <!-- FLASHLIGHT MOUSE JS CODE -->
+  <script>
+    const dark = document.querySelector(".dark");
+    const light = document.querySelector(".light");
+
+    document.addEventListener('mousemove', (e) => {
+      const pageX = e.pageX;
+      const pageY = e.pageY;
+
+      light.style.left = (pageX - 800) + "px";
+      light.style.top = (pageY - 800) + "px";
+
+    })
+
+
+  </script>
+</body>
+
+</html>
