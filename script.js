@@ -30,7 +30,7 @@ const inView = () => {
     }
 
     const options = {
-        threshold: 0.5,
+        threshold: 0.2,
     };
 
     const spiralObserver = new IntersectionObserver((entries, observer) => {
@@ -42,6 +42,10 @@ const inView = () => {
                     entry.target.previousElementSibling.classList.contains("in-view")) {
                     entry.target.classList.add("in-view");
                     observer.unobserve(entry.target);
+                }
+                if (entry.target.id ==="doggy-world-redirect") {
+                    entry.target.classList.add("in-view");
+                    document.querySelector(".spiral-container").classList.add("spiral-tail-in-view");
                 }
             }
         });

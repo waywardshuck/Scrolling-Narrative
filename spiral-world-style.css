@@ -71,7 +71,6 @@ body {
 }
 .spiral {
     width: 100%;
-    background-color: #cd5871;
     position: relative;
     z-index: 1;
     left: 0;
@@ -96,6 +95,10 @@ body {
 /* SCROLL FUNCTION STUFF */
 
 .spiral-image.in-view{
+    opacity: 1;
+}
+
+.spiral-tail-in-view .spiral-tail{
     opacity: 1;
 }
 
@@ -249,12 +252,14 @@ body {
 .spiral-image:nth-child(15) {
     display: block;
     position: absolute;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
     left: 1040px;
     top: 1760px;
     width: 220px;
     height: 220px;
-    z-index: 27;
-    animation: Float 5s cubic-bezier(0.46, 0.03, 0.52, 0.96) infinite;
+    z-index: 9999999;
     filter: drop-shadow(1px 1px 15px #cd5871);
 }
 
@@ -273,18 +278,23 @@ body {
     }
 }
 
-.spiral-image a{
-     cursor: help;
-}
-
-.spiral-image:nth-child(15):hover {
+.spiral-container a{
+    cursor: help;
     display: block;
     position: absolute;
-    left: 1040px;
-    top: 1760px;
+    width: 225px;
+     top: 18px;
+    height: 225px;
+    z-index: 9999999;
+     animation: Float 5s cubic-bezier(0.46, 0.03, 0.52, 0.96) infinite;
+}
+
+.spiral-container a:hover {
+    display: block;
+    position: absolute;
     width: 225px;
     height: 225px;
-    z-index: 99;
+    z-index: 9999999;
     transition: ease-out;
     animation: shake 10s;
     animation-iteration-count: infinite;
@@ -337,25 +347,26 @@ body {
     }
 }
 
+
 .dog-bg {
     background-image: url(images/16-spiral-dog-bg.png);
     background-size: contain;
     background-position: center;
     display: block;
     position: absolute;
-    margin: 0;
-    left: 1040px;
-    top: 1740px;
-    width: 220px;
-    height: 220px;
-    z-index: 26;
+    /* inherited some style from :nth-child(2)? so used !important to override*/
+    left: 0 !important;
+    top: 0!important;
+    width: 215px !important;;
+    height: 215px !important;;
+    z-index: 25 !important;;
     box-shadow:
     0 0 1px 1px #e0a1b6,
     0 0 5px 2px #cd5871;
     
 }
 
-.spiral-image:nth-child(17) {
+.spiral-image:nth-child(16) {
     display: block;
     position: absolute;
     left: 1200px;
@@ -363,9 +374,10 @@ body {
     width: 215px;
     height: 215px;
     z-index: 25;
+    transition-delay: 0.25s;
 }
 
-.spiral-image:nth-child(18) {
+.spiral-image:nth-child(17) {
     display: block;
     position: absolute;
     left: 1280px;
@@ -373,9 +385,10 @@ body {
     width: 210px;
     height: 210px;
     z-index: 24;
+     transition-delay: 0.5s;
 }
 
-.spiral-image:nth-child(19) {
+.spiral-image:nth-child(18) {
     transform: rotate(30deg);
     display: block;
     position: absolute;
@@ -385,9 +398,10 @@ body {
     height: 240px;
     z-index: 24;
     filter: drop-shadow(1px 1px 5px #cd5871);
+     transition-delay: 0.75s;
 }
 
-.spiral-image:nth-child(20) {
+.spiral-image:nth-child(19) {
     display: block;
     position: absolute;
     left: 1400px;
@@ -395,9 +409,10 @@ body {
     width: 200px;
     height: 313.6px;
     z-index: 23;
+     transition-delay: 1s;
 }
 
-.spiral-image:nth-child(21) {
+.spiral-image:nth-child(20) {
     display: block;
     position: absolute;
     left: 1500px;
@@ -405,9 +420,10 @@ body {
     width: 150px;
     height: 231px;
     z-index: 22;
+     transition-delay: 1.25s;
 }
 
-.spiral-image:nth-child(22) {
+.spiral-image:nth-child(21) {
     display: block;
     position: absolute;
     left: 1440px;
@@ -415,9 +431,10 @@ body {
     width: 150px;
     height: 150px;
     z-index: 21;
+     transition-delay: 1.5s;
 }
 
-.spiral-image:nth-child(23) {
+.spiral-image:nth-child(22) {
     display: block;
     position: absolute;
     left: 1380px;
@@ -425,9 +442,10 @@ body {
     width: 150px;
     height: 150px;
     z-index: 20;
+     transition-delay: 1.75s;
 }
 
-.spiral-image:nth-child(24) {
+.spiral-image:nth-child(23) {
     display: block;
     position: absolute;
     left: 1280px;
@@ -435,9 +453,10 @@ body {
     width: 140px;
     height: 140px;
     z-index: 19;
+     transition-delay: 2s;
 }
 
-.spiral-image:nth-child(25) {
+.spiral-image:nth-child(24) {
     display: block;
     position: absolute;
     left: 1180px;
@@ -445,9 +464,10 @@ body {
     width: 140px;
     height: 140px;
     z-index: 18;
+     transition-delay: 2.25s;
 }
 
-.spiral-image:nth-child(26) {
+.spiral-image:nth-child(25) {
     display: block;
     position: absolute;
     left: 1080px;
@@ -455,9 +475,10 @@ body {
     width: 130px;
     height: 130px;
     z-index: 17;
+     transition-delay: 2.5s;
 }
 
-.spiral-image:nth-child(27) {
+.spiral-image:nth-child(26) {
     display: block;
     position: absolute;
     left: 960px;
@@ -465,9 +486,10 @@ body {
     width: 130px;
     height: 130px;
     z-index: 16;
+     transition-delay: 2.75s;
 }
 
-.spiral-image:nth-child(28) {
+.spiral-image:nth-child(27) {
     transform: rotate(-40deg);
     display: block;
     position: absolute;
@@ -477,9 +499,10 @@ body {
     height: 235px;
     z-index: 18;
     filter: drop-shadow(1px 1px 5px #cd5871);
+     transition-delay: 3s;
 }
 
-.spiral-image:nth-child(29) {
+.spiral-image:nth-child(28) {
     display: block;
     position: absolute;
     left: 750px;
@@ -487,9 +510,10 @@ body {
     width: 130px;
     height: 130px;
     z-index: 15;
+     transition-delay: 3.25s;
 }
 
-.spiral-image:nth-child(30) {
+.spiral-image:nth-child(29) {
     display: block;
     position: absolute;
     left: 700px;
@@ -497,9 +521,10 @@ body {
     width: 125px;
     height: 125px;
     z-index: 14;
+     transition-delay: 3.5s;
 }
 
-.spiral-image:nth-child(31) {
+.spiral-image:nth-child(30) {
     display: block;
     position: absolute;
     left: 720px;
@@ -507,9 +532,10 @@ body {
     width: 120px;
     height: 120px;
     z-index: 13;
+     transition-delay: 3.75s;
 }
 
-.spiral-image:nth-child(32) {
+.spiral-image:nth-child(31) {
     display: block;
     position: absolute;
     left: 780px;
@@ -517,9 +543,10 @@ body {
     width: 115px;
     height: 115px;
     z-index: 12;
+     transition-delay: 4s;
 }
 
-.spiral-image:nth-child(33) {
+.spiral-image:nth-child(32) {
     display: block;
     position: absolute;
     left: 860px;
@@ -528,9 +555,10 @@ body {
     height: 150px;
     z-index: 12;
     filter: drop-shadow(1px 1px 5px #cd5871);
+     transition-delay: 4.25s;
 }
 
-.spiral-image:nth-child(34) {
+.spiral-image:nth-child(33) {
     display: block;
     position: absolute;
     left: 980px;
@@ -538,9 +566,10 @@ body {
     width: 100px;
     height: 100px;
     z-index: 11;
+     transition-delay: 4.5s;
 }
 
-.spiral-image:nth-child(35) {
+.spiral-image:nth-child(34) {
     display: block;
     position: absolute;
     left: 1060px;
@@ -548,9 +577,10 @@ body {
     width: 90px;
     height: 90px;
     z-index: 10;
+     transition-delay: 4.75s;
 }
 
-.spiral-image:nth-child(36) {
+.spiral-image:nth-child(35) {
     display: block;
     position: absolute;
     left: 1110px;
@@ -558,9 +588,10 @@ body {
     width: 80px;
     height: 80px;
     z-index: 9;
+     transition-delay: 5s;
 }
 
-.spiral-image:nth-child(37) {
+.spiral-image:nth-child(36) {
     display: block;
     position: absolute;
     left: 1100px;
@@ -568,9 +599,10 @@ body {
     width: 80px;
     height: 80px;
     z-index: 8;
+     transition-delay: 5.25s;
 }
 
-.spiral-image:nth-child(38) {
+.spiral-image:nth-child(37) {
     display: block;
     position: absolute;
     left: 1030px;
@@ -579,6 +611,7 @@ body {
     height: 80px;
     z-index: 7;
     filter: drop-shadow(1px 1px 5px #cd5871);
+     transition-delay: 5.5s;
 }
 
 /* IMAGE STYLING */
@@ -598,29 +631,29 @@ body {
     0 0 5px 2px #cd5871;
 }
 
-.spiral-image:nth-child(n+17):nth-child(-n+18){
-    /* selects images 18 & 19 */
+.spiral-image:nth-child(n+16):nth-child(-n+17){
+    /* selects images 17 & 18 */
     box-shadow:
     0 0 1px 1px #e0a1b6,
     0 0 5px 2px #cd5871;
 }
 
-.spiral-image:nth-child(n+20):nth-child(-n+27){
-    /* selects images 21 - 28*/
+.spiral-image:nth-child(n+19):nth-child(-n+26){
+    /* selects images 20 - 27*/
     box-shadow:
     0 0 1px 1px #e0a1b6,
     0 0 5px 2px #cd5871;
 }
 
-.spiral-image:nth-child(n+29):nth-child(-n+32){
-    /* selects images 30 - 33*/
+.spiral-image:nth-child(n+28):nth-child(-n+31){
+    /* selects images 29 - 32*/
     box-shadow:
     0 0 1px 1px #e0a1b6,
     0 0 5px 2px #cd5871;
 }
 
-.spiral-image:nth-child(n+34):nth-child(-n+37){
-    /* selects images 30 - 33*/
+.spiral-image:nth-child(n+33):nth-child(-n+36){
+    /* selects images 34 - 38*/
     box-shadow:
     0 0 1px 1px #e0a1b6,
     0 0 5px 2px #cd5871;
